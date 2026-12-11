@@ -10,6 +10,10 @@
 
 use glam::{DMat4, DVec3, Mat4, Vec2};
 
+#[cfg(target_os = "ios")]
+#[path = "metalfx.rs"]
+mod metalfx;
+
 /// The least a world is scaled to when memory runs out.
 const MIN_SCALE: f32 = 0.25;
 /// The TAA history format: 8 bits would band as frames accumulate.
@@ -172,6 +176,8 @@ pub struct Post {
     taa_previous: Option<(DMat4, DVec3)>,
     taa_this_frame: TaaUniform,
     light_key: Option<(bool, [f32; 4])>,
+    #[cfg(target_os = "ios")]
+    metalfx: metalfx::MetalFxCache,
 }
 
 impl Post {
@@ -355,6 +361,8 @@ impl Post {
             taa_previous: None,
             taa_this_frame: bytemuck::Zeroable::zeroed(),
             light_key: None,
+            #[cfg(target_os = "ios")]
+            metalfx: metalfx::MetalFxCache::new(),
         }
     }
 
@@ -658,6 +666,14 @@ impl Post {
     ) {
         let Some(target) = &self.target else { return };
         let Some(taa) = target.taa.as_ref().filter(|_| self.taa_previous.is_some()) else {
+            #[cfg(target_os = "ios")]
+            {
+                let out_size = [screen.texture().width(), screen.texture().height()];
+                if let Some(mfx_group) = metalfx::try_upscale(&self.metalfx, encoder, &target.color, target.size, out_size, self.format, &self.layout, &self.sampler) {
+                    self.finish_with(encoder, screen, &mfx_group, timing.as_deref_mut());
+                    return;
+                }
+            }
             self.finish_with(encoder, screen, &target.group, timing.as_deref_mut());
             return;
         };

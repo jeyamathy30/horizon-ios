@@ -84,6 +84,8 @@ targets:
       - path: Assets.xcassets
     # The launcher, copied into Frameworks/ and signed with the game.
     dependencies:
+      - framework: MetalFX.framework
+        embed: false
       - target: HorizonLauncherKit
         embed: true
     preBuildScripts:
