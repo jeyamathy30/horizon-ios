@@ -10,8 +10,10 @@
 
 use glam::{DMat4, DVec3, Mat4, Vec2};
 
+// The only unsafe rendering bridge: raw wgpu Metal handles passed to MetalFX.
 #[cfg(target_os = "ios")]
 #[path = "metalfx.rs"]
+#[allow(unsafe_code)]
 mod metalfx;
 
 /// The least a world is scaled to when memory runs out.

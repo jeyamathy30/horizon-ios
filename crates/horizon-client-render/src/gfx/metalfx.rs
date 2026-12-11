@@ -166,21 +166,19 @@ pub fn try_upscale(
                 return false;
             };
             let command_buffer = object_ptr(command_buffer);
-            unsafe {
-                send_void_with_object(scaler.0.as_ptr(), c"setColorTexture:", input);
-                send_void_with_object(scaler.0.as_ptr(), c"setOutputTexture:", output);
-                send_void_with_usize(
-                    scaler.0.as_ptr(),
-                    c"setInputContentWidth:",
-                    in_size[0] as usize,
-                );
-                send_void_with_usize(
-                    scaler.0.as_ptr(),
-                    c"setInputContentHeight:",
-                    in_size[1] as usize,
-                );
-                send_void_with_object(scaler.0.as_ptr(), c"encodeToCommandBuffer:", command_buffer);
-            }
+            send_void_with_object(scaler.0.as_ptr(), c"setColorTexture:", input);
+            send_void_with_object(scaler.0.as_ptr(), c"setOutputTexture:", output);
+            send_void_with_usize(
+                scaler.0.as_ptr(),
+                c"setInputContentWidth:",
+                in_size[0] as usize,
+            );
+            send_void_with_usize(
+                scaler.0.as_ptr(),
+                c"setInputContentHeight:",
+                in_size[1] as usize,
+            );
+            send_void_with_object(scaler.0.as_ptr(), c"encodeToCommandBuffer:", command_buffer);
             true
         })
     };
