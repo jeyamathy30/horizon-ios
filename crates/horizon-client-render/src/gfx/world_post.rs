@@ -658,6 +658,7 @@ impl Post {
 
     /// Draw the scaled world onto `screen`, through TAA when this frame's `jitter` had it on.
     pub fn finish(
+        device: &wgpu::Device,
         &self,
         queue: &wgpu::Queue,
         encoder: &mut wgpu::CommandEncoder,
