@@ -43,6 +43,11 @@ Keep Cargo's desktop `controllers` feature disabled on iOS: the app uses Apple's
 GameController APIs instead. The [simulator preview](Preview/README.md) runs the
 launcher and its tests with a fake backend, without starting the Rust game.
 
+On iOS, MetalFX spatial scaling is used for supported SDR frames when the world
+is rendered below display resolution. This follows the existing **Resolution
+Scale** setting; native-resolution rendering, HDR output and the TAA path are
+unchanged. Unsupported MetalFX configurations use the existing upscale path.
+
 ### Landscape, which two places have to say
 
 The game runs in landscape on a phone; the native launcher can use portrait. Both the bundle and the active view controller must permit the requested orientation:
