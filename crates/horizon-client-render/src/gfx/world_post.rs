@@ -669,7 +669,7 @@ impl Post {
             #[cfg(target_os = "ios")]
             {
                 let out_size = [screen.texture().width(), screen.texture().height()];
-                if let Some(mfx_group) = metalfx::try_upscale(&self.metalfx, encoder, &target.color, target.size, out_size, self.format, &self.layout, &self.sampler) {
+                if let Some(mfx_group) = metalfx::try_upscale(&self.metalfx, device, encoder, &target.color, target.size, out_size, self.format, &self.layout, &self.sampler) {
                     self.finish_with(encoder, screen, &mfx_group, timing.as_deref_mut());
                     return;
                 }
